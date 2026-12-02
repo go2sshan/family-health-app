@@ -4,8 +4,7 @@
 # Needs, under Settings → Secrets and variables → Actions:
 #   secrets:   EXPO_TOKEN          (expo.dev → Account settings → Access tokens)
 #              ASC_API_KEY_P8      (full text of the App Store Connect API key .p8 file)
-#   variables: ASC_KEY_ID, ASC_ISSUER_ID, APPLE_TEAM_ID, APPLE_TEAM_TYPE (INDIVIDUAL or COMPANY_OR_ORGANIZATION),
-#              ASC_APP_ID (the app's Apple ID number in App Store Connect; leave unset to build without submitting)
+# The non-secret Apple IDs are set below.
 #
 # With the API key, Expo creates the distribution certificate and provisioning profile itself,
 # so no Mac or Apple ID login is needed.
@@ -14,6 +13,8 @@ name: iOS TestFlight
 
 on:
   workflow_dispatch:
+  push:
+    tags: ['testflight-*']
 
 jobs:
   build:
@@ -22,11 +23,11 @@ jobs:
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc-api-key.p8
-      EXPO_ASC_KEY_ID: ${{ vars.ASC_KEY_ID }}
-      EXPO_ASC_ISSUER_ID: ${{ vars.ASC_ISSUER_ID }}
-      EXPO_APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-      EXPO_APPLE_TEAM_TYPE: ${{ vars.APPLE_TEAM_TYPE }}
-      ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+      EXPO_ASC_KEY_ID: W3RJ5X4YG6
+      EXPO_ASC_ISSUER_ID: 243df897-0aa6-4a6c-88bc-6046d8f12ed0
+      EXPO_APPLE_TEAM_ID: 6949485FAW
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+      ASC_APP_ID: '6842046806'
     steps:
       - uses: actions/checkout@v4
 
