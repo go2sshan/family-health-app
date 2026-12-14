@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Family Health",
+    "name": "MyMedical",
     "slug": "my-medical",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,7 +13,7 @@
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSMicrophoneUsageDescription": "Family Health uses the microphone for voice and video calls with your family.",
+        "NSMicrophoneUsageDescription": "MyMedical uses the microphone for voice and video calls with your family.",
         "UIBackgroundModes": [
           "audio",
           "remote-notification"
@@ -48,21 +48,21 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Family Health uses Face ID to keep your family’s medical records private."
+          "faceIDPermission": "MyMedical uses Face ID to keep your family’s medical records private."
         }
       ],
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Family Health uses the camera for video calls and to photograph prescriptions, bills, reports and profile photos.",
-          "photosPermission": "Family Health lets you add photos of prescriptions, bills and reports from your library.",
-          "microphonePermission": "Family Health uses the microphone for voice and video calls with your family."
+          "cameraPermission": "MyMedical uses the camera for video calls and to photograph prescriptions, bills, reports and profile photos.",
+          "photosPermission": "MyMedical lets you add photos of prescriptions, bills and reports from your library.",
+          "microphonePermission": "MyMedical uses the microphone for voice and video calls with your family."
         }
       ],
       [
         "@kingstinct/react-native-healthkit",
         {
-          "NSHealthShareUsageDescription": "Family Health reads steps, heart rate, sleep, blood oxygen, weight, blood pressure and workouts from Apple Health so they appear in your family health record.",
+          "NSHealthShareUsageDescription": "MyMedical reads steps, heart rate, sleep, blood oxygen, weight, blood pressure and workouts from Apple Health so they appear in your family health record.",
           "NSHealthUpdateUsageDescription": false,
           "background": false
         }
@@ -71,8 +71,8 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Family Health uses the camera for video calls and to photograph prescriptions, bills and reports.",
-          "microphonePermission": "Family Health uses the microphone for voice and video calls with your family."
+          "cameraPermission": "MyMedical uses the camera for video calls and to photograph prescriptions, bills and reports.",
+          "microphonePermission": "MyMedical uses the microphone for voice and video calls with your family."
         }
       ],
       [

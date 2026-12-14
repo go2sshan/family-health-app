@@ -105,5 +105,5 @@ export async function openDirectChat(otherUserId: string): Promise<string> {
   return data as string;
 }
 export function inviteMessage(code: string, familyName: string) {
-  return `Join "${familyName}" on Family Health, our private family health app.\n\n1. Install Family Health (TestFlight link from me)\n2. Create your account\n3. Choose "Join a family" and enter code: ${code}\n\nThe code works once and expires in 7 days.`;
+  return `Join "${familyName}" on MyMedical, our private family health app.\n\n1. Install MyMedical (TestFlight link from me)\n2. Create your account\n3. Choose "Join a family" and enter code: ${code}\n\nThe code works once and expires in 7 days.`;
 }

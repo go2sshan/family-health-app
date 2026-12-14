@@ -30,7 +30,7 @@ export function SignIn() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen>
         <View style={{ height: 60 }} />
-        <H style={{ fontSize: 30 }}>Family Health</H>
+        <H style={{ fontSize: 30 }}>MyMedical</H>
         <Muted>One private place for your family&apos;s records, scans, payments and emergency cards.</Muted>
         <Card>
           <H>{mode === 'in' ? 'Sign in' : 'Create your account'}</H>

@@ -17,7 +17,7 @@ export async function shrink(uri: string, maxSide = 1600, compress = 0.7, w = 0,
 /** Open the camera. Returns null if the person cancels or denies permission. */
 export async function takePhoto(maxSide?: number): Promise<Picked | null> {
   const perm = await ImagePicker.requestCameraPermissionsAsync();
-  if (!perm.granted) throw new Error('Camera access is off. Turn it on in Settings > Family Health > Camera.');
+  if (!perm.granted) throw new Error('Camera access is off. Turn it on in Settings > MyMedical > Camera.');
   const res = await ImagePicker.launchCameraAsync({ mediaTypes: 'images', quality: 0.9 });
   if (res.canceled || !res.assets?.[0]) return null;
   const a = res.assets[0];

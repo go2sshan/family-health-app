@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(tokens.map((t) => ({
       to: t.token,
-      title: 'Family Health',
+      title: 'MyMedical',
       body,
       sound: 'default',
       priority: 'high',
