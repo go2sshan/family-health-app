@@ -21,7 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc-api-key.p8
       EXPO_ASC_KEY_ID: W3RJ5X4YG6
       EXPO_ASC_ISSUER_ID: 243df897-0aa6-4a6c-88bc-6046d8f12ed0
@@ -36,19 +35,26 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Check setup
+      # Reads the two secrets, tolerating stray spaces/line breaks and the two being swapped.
+      - name: Prepare credentials
+        env:
+          RAW_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          RAW_KEY: ${{ secrets.ASC_API_KEY_P8 }}
         run: |
-          missing=""
-          for v in EXPO_TOKEN EXPO_ASC_KEY_ID EXPO_ASC_ISSUER_ID EXPO_APPLE_TEAM_ID; do
-            [ -n "${!v}" ] || missing="$missing $v"
-          done
-          [ -n "${{ secrets.ASC_API_KEY_P8 }}" ] || missing="$missing ASC_API_KEY_P8"
-          if [ -n "$missing" ]; then echo "::error::Missing:$missing"; exit 1; fi
-
-      - name: Write App Store Connect key
-        run: |
-          printf '%s\n' "${{ secrets.ASC_API_KEY_P8 }}" > "$EXPO_ASC_API_KEY_PATH"
+          T="$RAW_TOKEN"; K="$RAW_KEY"
+          if printf '%s' "$T" | grep -q 'PRIVATE KEY' && ! printf '%s' "$K" | grep -q 'PRIVATE KEY'; then
+            x="$T"; T="$K"; K="$x"
+            echo "::warning::EXPO_TOKEN and ASC_API_KEY_P8 were swapped; using them the right way round."
+          fi
+          T=$(printf '%s' "$T" | tr -d '[:space:]')
+          if [ -z "$T" ]; then echo "::error::EXPO_TOKEN is empty."; exit 1; fi
+          if printf '%s' "$T" | grep -q 'PRIVATEKEY'; then echo "::error::EXPO_TOKEN holds the Apple key text. Put the Expo access token (one short line from expo.dev) in EXPO_TOKEN."; exit 1; fi
+          if ! printf '%s' "$K" | grep -q 'BEGIN PRIVATE KEY'; then echo "::error::ASC_API_KEY_P8 must be the full text of AuthKey_W3RJ5X4YG6.p8, including the BEGIN and END lines."; exit 1; fi
+          echo "::add-mask::$T"
+          echo "EXPO_TOKEN=$T" >> "$GITHUB_ENV"
+          printf '%s\n' "$K" > "$EXPO_ASC_API_KEY_PATH"
           chmod 600 "$EXPO_ASC_API_KEY_PATH"
+          echo "Expo token: $(printf '%s' "$T" | wc -c) characters, one line. Apple key: OK."
 
       - name: Submit settings
         if: env.ASC_APP_ID != ''
