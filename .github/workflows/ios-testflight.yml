@@ -67,14 +67,15 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq expect
 
       # eas-cli only creates new iOS signing credentials in interactive mode, so it runs in a
-      # pseudo-terminal. With the API key there is nothing to type; any question gets its default.
+      # pseudo-terminal with CI unset (eas-cli treats CI=true as non-interactive). With the API key
+      # there is nothing to type; any question gets its default.
       - name: Build (and submit to TestFlight)
         run: |
           SUBMIT=""; [ -n "$ASC_APP_ID" ] && SUBMIT="--auto-submit"
           export SUBMIT
           expect <<'EOF'
           set timeout 4800
-          spawn npx --yes eas-cli@latest build --platform ios --profile production {*}$env(SUBMIT)
+          spawn env -u CI npx --yes eas-cli@latest build --platform ios --profile production {*}$env(SUBMIT)
           expect {
             -re {\? [^\n]*\(Y/n\)} { send "y\r"; exp_continue }
             -re {\? [^\n]*›} { send "\r"; exp_continue }
