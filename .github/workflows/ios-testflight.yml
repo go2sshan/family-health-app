@@ -74,11 +74,13 @@ jobs:
           SUBMIT=""; [ -n "$ASC_APP_ID" ] && SUBMIT="--auto-submit"
           export SUBMIT
           expect <<'EOF'
-          set timeout 4800
+          set timeout 3000
           spawn env -u CI npx --yes eas-cli@latest build --platform ios --profile production {*}$env(SUBMIT)
+          log_user 1
           expect {
-            -re {\? [^\n]*\(Y/n\)} { send "y\r"; exp_continue }
-            -re {\? [^\n]*›} { send "\r"; exp_continue }
+            -re {\(Y/n\)} { send "y\r"; exp_continue }
+            -re {\(y/N\)} { send "\r"; exp_continue }
+            -re {Use arrow-keys} { send "\r"; exp_continue }
             timeout { puts "\nTimed out"; exit 1 }
             eof
           }
