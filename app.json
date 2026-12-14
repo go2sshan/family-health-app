@@ -17,7 +17,8 @@
         "UIBackgroundModes": [
           "audio",
           "remote-notification"
-        ]
+        ],
+        "NSHealthUpdateUsageDescription": "MyMedical only reads your Apple Health data and does not write to it. If a future version saves readings such as weight or blood pressure, it will ask first."
       }
     },
     "android": {
@@ -63,7 +64,7 @@
         "@kingstinct/react-native-healthkit",
         {
           "NSHealthShareUsageDescription": "MyMedical reads steps, heart rate, sleep, blood oxygen, weight, blood pressure and workouts from Apple Health so they appear in your family health record.",
-          "NSHealthUpdateUsageDescription": false,
+          "NSHealthUpdateUsageDescription": "MyMedical only reads your Apple Health data and does not write to it. If a future version saves readings such as weight or blood pressure, it will ask first.",
           "background": false
         }
       ],
