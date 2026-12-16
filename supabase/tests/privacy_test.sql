@@ -176,4 +176,11 @@ insert into medication_doses (member_id, schedule_id, status)
 select pg_temp.check((select count(*) from medication_doses) = 1, 'Dan logs his own dose');
 select pg_temp.as_user('cccccccc-0000-0000-0000-000000000003');
 select pg_temp.check((select count(*) from medication_schedules) = 0 and (select count(*) from medication_doses) = 0, 'outsider sees no medicines or doses');
+-- regression: the app adds a profile and reads it back in one statement (insert ... returning)
+select pg_temp.as_user('aaaaaaaa-0000-0000-0000-000000000001');
+do $$ declare n text; begin
+  insert into members (family_id, first_name, relationship) select v::uuid, 'Rita', 'Daughter' from ids where k='fam' returning first_name into n;
+  if n is distinct from 'Rita' then raise exception 'FAILED: add profile with read-back'; end if;
+  raise notice 'ok  adding a profile returns the new row';
+end $$;
 \echo ALL CHECKS PASSED
