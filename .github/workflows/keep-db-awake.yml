@@ -1,0 +1,25 @@
+# Supabase pauses a free project after about a week without database activity.
+# This makes one tiny read each day so MyMedical's database stays awake for testers.
+# It uses only the app's public key; row-level security returns nothing to it.
+
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one row
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "apikey: sb_publishable_dW2zbOns9i5xoqscOyUc7w_4aTOCvqB" \
+            "https://acpdbtzkndvyfnmczind.supabase.co/rest/v1/families?select=id&limit=1")
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::warning::Database answered $code. If it says paused, restore it in the Supabase dashboard."
+          fi
